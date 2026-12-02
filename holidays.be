@@ -16,9 +16,10 @@ class Holiday
   var text_w
   var test_keys
 
-  # Interactive celebration burst (Select / Knob)
+  # Interactive Select-button state
   var burst_mode
   var burst_start_ms
+  var burst_roll
   var gh_shadow
 
   # Config
@@ -35,6 +36,7 @@ class Holiday
     self.text_w = 0
     self.burst_mode = false
     self.burst_start_ms = 0
+    self.burst_roll = 0
     self.gh_shadow = false
 
     self.test_keys = [
@@ -251,10 +253,11 @@ class Holiday
   end
 
   def on_button(btn)
-    if btn == "select" || btn == "knob"
+    if btn == "select"
       self.burst_mode = true
       self.burst_start_ms = now_ms()
-      self.gh_shadow = (((now_ms() / 7) + self.show_count) % 2 == 0)
+      self.burst_roll = ((now_ms() / 7) + self.show_count) % 12
+      self.gh_shadow = (self.burst_roll % 2 == 0)
       return true
     end
     return false
@@ -556,23 +559,174 @@ class Holiday
     end
   end
 
+  def select_intro_for(k)
+    if k == "new_years" return ["3.. 2.. 1..", "CHEERS!"] end
+    if k == "mlk" return ["MLK QUOTE", "LOADING..."] end
+    if k == "valentines" return ["LOVE METER", "CHARGING!"] end
+    if k == "mardi_gras" return ["KING CAKE", "SLICING..."] end
+    if k == "st_patricks" return ["LUCK CHECK", "SPINNING!"] end
+    if k == "easter" return ["EGG HUNT!", "SEARCHING"] end
+    if k == "mothers_day" return ["MOM PERK", "UNLOCKING"] end
+    if k == "memorial_day" return ["REMEMBER", "& HONOR"] end
+    if k == "juneteenth" return ["FREEDOM", "DAY 1865"] end
+    if k == "fathers_day" return ["DAD JOKE", "LOADING..."] end
+    if k == "july4" return ["GRAND", "FINALE!"] end
+    if k == "veterans_day" return ["SALUTE!", "THANK YOU"] end
+    if k == "thanksgiving" return ["GOBBLE!", "THANKFUL"] end
+    return ["CELEBRATE", "TIME!"]
+  end
+
+  def select_result_for(k, roll)
+    if k == "new_years"
+      var opts = [
+        ["FORTUNE!", "YEAR OF EPIC TRAVEL & BIG ADVENTURES!"],
+        ["CHEERS!", "BEST YEAR EVER LOADING... 100%!"],
+        ["LUCKY YEAR!", "NEW YEAR, NEW MEMORIES & MORE PIXELS!"]
+      ]
+      return opts[roll % size(opts)]
+    elif k == "mlk"
+      var opts = [
+        ["DREAM!", "THE TIME IS ALWAYS RIGHT TO DO WHAT IS RIGHT."],
+        ["PEACE!", "FAITH IS TAKING THE FIRST STEP IN THE DARK."],
+        ["LIGHT!", "LOVE IS THE GREATEST FORCE FOR GOOD."]
+      ]
+      return opts[roll % size(opts)]
+    elif k == "valentines"
+      var opts = [
+        ["100% LOVE!", "100% PURE LOVE! EXTRA CHOCOLATE FOR YOU!"],
+        ["BE MINE!", "YOU STOLE A PIZZA MY HEART! XOXO!"],
+        ["SWEET!", "SENDING UNLIMITED HUGS & PIXEL HEARTS!"]
+      ]
+      return opts[roll % size(opts)]
+    elif k == "mardi_gras"
+      if roll % 2 == 0
+        return ["BABY FOUND!", "YOU FOUND THE KING CAKE BABY! YOU BUY NEXT YEAR!"]
+      else
+        return ["KING CAKE!", "NO BABY THIS SLICE — JUST DELICIOUS KING CAKE!"]
+      end
+    elif k == "st_patricks"
+      var opts = [
+        ["JACKPOT!", "POT OF GOLD FOUND! 100% IRISH LUCK TODAY!"],
+        ["4-LEAF!", "RARE FOUR-LEAF CLOVER! EXTRA LUCK UNLOCKED!"],
+        ["LUCKY!", "LEPRECHAUN APPROVED — ZERO PINCHING ALLOWED!"]
+      ]
+      return opts[roll % size(opts)]
+    elif k == "easter"
+      var opts = [
+        ["GOLD EGG!", "GOLDEN EGG FOUND! JACKPOT PRIZE INSIDE!"],
+        ["CHOCOLATE!", "GIANT CHOCOLATE BUNNY FOUND IN THE BASKET!"],
+        ["SWEET!", "JELLY BEAN BONANZA! HOPPY EASTER!"]
+      ]
+      return opts[roll % size(opts)]
+    elif k == "mothers_day"
+      var opts = [
+        ["MOM PERK!", "BREAKFAST IN BED APPROVED! RELAX BEKAH!"],
+        ["VIP MOM!", "ZERO CHORES ALL DAY — OFFICIAL MOM PASS!"],
+        ["#1 MOM!", "WORLD'S BEST MOM AWARD! WE LOVE YOU!"]
+      ]
+      return opts[roll % size(opts)]
+    elif k == "memorial_day"
+      var opts = [
+        ["HONOR", "REMEMBERING THOSE WHO GAVE EVERYTHING."],
+        ["GRATEFUL", "LAND OF THE FREE, BECAUSE OF THE BRAVE."]
+      ]
+      return opts[roll % size(opts)]
+    elif k == "juneteenth"
+      var opts = [
+        ["FREEDOM!", "JUNE 19, 1865 — CELEBRATING FREEDOM DAY!"],
+        ["UNITY!", "HONORING LIBERTY, RESILIENCE & COMMUNITY!"]
+      ]
+      return opts[roll % size(opts)]
+    elif k == "fathers_day"
+      var opts = [
+        ["DAD JOKE!", "WHY DON'T EGGS TELL JOKES? THEY'D CRACK UP!"],
+        ["DAD JOKE!", "WHAT DO YOU CALL FAKE SPAGHETTI? AN IMPASTA!"],
+        ["DAD JOKE!", "BOOK ON ANTI-GRAVITY: CAN'T PUT IT DOWN!"],
+        ["DAD JOKE!", "SCARECROW WON AN AWARD: OUTSTANDING IN HIS FIELD!"]
+      ]
+      return opts[roll % size(opts)]
+    elif k == "july4"
+      return ["USA! USA!", "GRAND FINALE FIREWORKS! HAPPY 4TH OF JULY!"]
+    elif k == "veterans_day"
+      var opts = [
+        ["THANK YOU", "THANK YOU TO ALL VETERANS FOR YOUR SERVICE!"],
+        ["SALUTE!", "HONORING OUR HEROES TODAY & EVERY DAY!"]
+      ]
+      return opts[roll % size(opts)]
+    elif k == "thanksgiving"
+      var opts = [
+        ["GOBBLE!", "TURKEY APPROVED! EXTRA PUMPKIN PIE FOR YOU!"],
+        ["THANKFUL!", "SO GRATEFUL FOR THIS AWESOME FAMILY!"],
+        ["FEAST!", "PASS THE GRAVY — POST-DINNER NAP MODE READY!"]
+      ]
+      return opts[roll % size(opts)]
+    end
+    return ["YAY!", "HAPPY HOLIDAYS!"]
+  end
+
   def draw_burst(k)
     var dt = now_ms() - self.burst_start_ms
     if k == "groundhog"
       self.draw_groundhog_burst(dt)
       return
     end
-    if dt > 2800
-      self.burst_mode = false
-      self.start_ms = now_ms()
-      return
-    end
+
+    var is_large = (width() >= 48 && height() >= 16)
     var c1 = self.header_color(k)
     var c2 = self.text_color(k, 0)
     var c3 = self.text_color(k, 1)
-    self.draw_firework(12, 7, dt, c1, c2)
-    self.draw_firework(26, 7, dt + 200, c2, c3)
-    self.draw_firework(40, 7, dt + 400, c3, c1)
+
+    # Phase 1 (0..1.2s): holiday-specific intro / suspense animation
+    if dt < 1200
+      if k == "july4" || k == "new_years"
+        self.draw_firework(11, 7, dt, c1, c2)
+        self.draw_firework(26, 6, dt + 180, c2, c3)
+        self.draw_firework(41, 8, dt + 360, c3, c1)
+      elif is_large
+        var intro = self.select_intro_for(k)
+        self.draw_icon_large(k, 1, 3, dt * 2)
+        rect_fill(12, 1, 1, 14, 0x262040)
+        var x1 = 13 + (39 - text_ink_width(intro[0])) / 2
+        var x2 = 13 + (39 - text_ink_width(intro[1])) / 2
+        if x1 < 13 x1 = 13 end
+        if x2 < 13 x2 = 13 end
+        text(x1, 6, intro[0], c1)
+        text(x2, 14, intro[1], c2)
+      else
+        var intro = self.select_intro_for(k)
+        text(2, 6, intro[0], c1)
+      end
+      return
+    end
+
+    # Phase 2: reveal header + full-scroll result message
+    var res = self.select_result_for(k, self.burst_roll)
+    var hdr = res[0]
+    var msg = res[1]
+    var st = dt - 1200
+    var mw = text_ink_width(msg)
+
+    if is_large
+      var hx = 13 + (39 - text_ink_width(hdr)) / 2
+      if hx < 13 hx = 13 end
+      text(hx, 6, hdr, c1)
+      var sx = 52 - (st / 48)
+      text(sx, 14, msg, c2)
+      rect_fill(0, 0, 13, 16, 0x000000)
+      self.draw_icon_large(k, 1, 3, dt)
+      rect_fill(12, 1, 1, 14, 0x262040)
+      if st >= (mw + 46) * 48
+        self.burst_mode = false
+        self.start_ms = now_ms()
+      end
+    else
+      var sx = 32 - (st / 52)
+      text(sx, 6, msg, c2)
+      if st >= (mw + 36) * 52
+        self.burst_mode = false
+        self.start_ms = now_ms()
+      end
+    end
   end
 
   def draw()
