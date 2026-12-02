@@ -7,757 +7,133 @@
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top, #151b28 0%, #0a0d14 65%);
-      color: #e6edf3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-    }
-    .shell {
-      width: 100%;
-      max-width: 820px;
-      background: #111622;
-      border: 1px solid #242d3f;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
-    .header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .header h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .header a {
-      color: #58a6ff;
-      text-decoration: none;
-      font-size: 13px;
-    }
-    .header a:hover { text-decoration: underline; }
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #222a3a;
-    }
-    .control-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    button {
-      font: inherit;
-      font-size: 12.5px;
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid #2d374b;
-      background: #182030;
-      color: #d6deeb;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    button:hover { background: #212c42; border-color: #3d4b66; }
-    button.active {
-      background: #2563eb;
-      border-color: #3b82f6;
-      color: #ffffff;
-      font-weight: 600;
-    }
-    button.accent {
-      background: #1f3328;
-      border-color: #2f5e42;
-      color: #6ee7b7;
-      font-weight: 600;
-    }
-    button.accent:hover { background: #264232; }
-    .bezel {
-      background: #07090e;
-      border: 1px solid #1e2536;
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 24px rgba(0,0,0,0.45);
-      overflow-x: auto;
-    }
-    canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 6px;
-      image-rendering: pixelated;
-    }
-    .footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 14px;
-      font-size: 13px;
-      color: #94a3b8;
-    }
-    .badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: #cbd5e1;
-    }
+    body { margin: 0; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at top, #151b28 0%, #090b12 65%); color: #e6edf3; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .shell { width: 100%; max-width: 820px; background: #111622; border: 1px solid #242d3f; border-radius: 16px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
+    .header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .header h1 { margin: 0; font-size: 20px; }
+    .header a { color: #60a5fa; text-decoration: none; font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #222a3a; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    button { font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 8px; border: 1px solid #2d374b; background: #182030; color: #d6deeb; cursor: pointer; }
+    button:hover { background: #222e46; }
+    button.active { background: #2563eb; border-color: #3b82f6; color: #fff; font-weight: 600; }
+    button.accent { font-size: 13px; padding: 7px 14px; background: #1f3328; border-color: #2f5e42; color: #6ee7b7; font-weight: 600; }
+    button.accent:hover { background: #274434; }
+    .bezel { background: #07090e; border: 1px solid #1e2536; border-radius: 14px; padding: 16px; }
+    canvas { display: block; width: 100%; height: auto; border-radius: 6px; image-rendering: pixelated; }
+    .footer { display: flex; justify-content: space-between; margin-top: 14px; font-size: 13px; color: #94a3b8; }
   </style>
 </head>
 <body>
   <div class="shell">
     <div class="header">
-      <h1>AWTRIX NG — Day-Of Holidays App Preview</h1>
+      <h1>AWTRIX NG — Day-Of Holidays Live Preview</h1>
       <a href="https://github.com/gosieg/awtrix-ng-holidays" target="_blank" rel="noopener">View on GitHub →</a>
     </div>
-
-    <div class="controls">
-      <div class="btn-group" id="holiday-buttons"></div>
-      <div class="control-row">
-        <div class="btn-group">
-          <button data-phase="auto" class="phase-btn active">Auto Cycle</button>
-          <button data-phase="scene" class="phase-btn">Phase 1: Scene</button>
-          <button data-phase="scroll" class="phase-btn">Phase 2: Scroll</button>
-          <button id="btn-next-msg">Next Message</button>
-          <button id="btn-select" class="accent">Press Select (Burst)</button>
-        </div>
-        <div class="btn-group">
-          <button data-res="large" class="res-btn active">52×16</button>
-          <button data-res="small" class="res-btn">32×8</button>
-        </div>
-      </div>
+    <div class="controls" id="hbtns"></div>
+    <div class="actions">
+      <button id="btn-select" class="accent">Press Select Button (Interactive)</button>
+      <span id="hint" style="font-size:13px;color:#94a3b8;">Click Select to trigger this holiday's interactive feature</span>
     </div>
-
-    <div class="bezel">
-      <canvas id="matrix"></canvas>
-    </div>
-
+    <div class="bezel"><canvas id="cv" width="624" height="192"></canvas></div>
     <div class="footer">
-      <span id="mode-desc"></span>
-      <span id="phase-badge" class="badge">52×16 · Ulanzi TC002</span>
+      <span>Ulanzi TC002 (52×16) Native Berry Simulation</span>
+      <span id="label">Valentine's Day</span>
     </div>
   </div>
-
   <script>
-    const FONT = {
-      'A':['010','101','111','101','101'],'B':['110','101','110','101','110'],'C':['011','100','100','100','011'],
-      'D':['110','101','101','101','110'],'E':['111','100','110','100','111'],'F':['111','100','110','100','100'],
-      'G':['011','100','101','101','011'],'H':['101','101','111','101','101'],'I':['111','010','010','010','111'],
-      'J':['001','001','001','101','010'],'K':['101','101','110','101','101'],'L':['100','100','100','100','111'],
-      'M':['101','111','111','101','101'],'N':['110','101','101','101','101'],'O':['010','101','101','101','010'],
-      'P':['110','101','110','100','100'],'Q':['010','101','101','011','001'],'R':['110','101','110','101','101'],
-      'S':['011','100','010','001','110'],'T':['111','010','010','010','010'],'U':['101','101','101','101','111'],
-      'V':['101','101','101','101','010'],'W':['101','101','111','111','101'],'X':['101','101','010','101','101'],
-      'Y':['101','101','010','010','010'],'Z':['111','001','010','100','111'],
-      '0':['111','101','101','101','111'],'1':['010','110','010','010','111'],'2':['110','001','010','100','111'],
-      '3':['110','001','010','001','110'],'4':['101','101','111','001','001'],'5':['111','100','110','001','110'],
-      '6':['011','100','111','101','111'],'7':['111','001','010','010','010'],'8':['111','101','111','101','111'],
-      '9':['111','101','111','001','110'],':':['0','1','0','1','0'],'!':['1','1','1','0','1'],
-      '.':['0','0','0','0','1'],' ':['00','00','00','00','00'],'-':['000','000','111','000','000'],
-      '—':['000','000','111','000','000'],"'":['1','1','0','0','0'],',':['0','0','0','1','1'],
-      ';':['0','1','0','1','1'],'?':['110','001','010','000','010'],'&':['010','101','010','101','011'],
-      '#':['101','111','101','111','101']
+    const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+    const F = {'A':[2,5,7,5,5],'B':[6,5,6,5,6],'C':[3,4,4,4,3],'D':[6,5,5,5,6],'E':[7,4,6,4,7],'F':[7,4,6,4,4],'G':[3,4,5,5,3],'H':[5,5,7,5,5],'I':[7,2,2,2,7],'J':[1,1,1,5,2],'K':[5,5,6,5,5],'L':[4,4,4,4,7],'M':[5,7,5,5,5],'N':[6,5,5,5,5],'O':[2,5,5,5,2],'P':[6,5,6,4,4],'Q':[2,5,5,7,3],'R':[6,5,6,5,5],'S':[3,4,2,1,6],'T':[7,2,2,2,2],'U':[5,5,5,5,7],'V':[5,5,5,5,2],'W':[5,5,5,7,5],'X':[5,5,2,5,5],'Y':[5,5,2,2,2],'Z':[7,1,2,4,7],'0':[7,5,5,5,7],'1':[2,6,2,2,7],'2':[6,1,2,4,7],'3':[6,1,2,1,6],'4':[5,5,7,1,1],'5':[7,4,6,1,6],'6':[3,4,7,5,7],'7':[7,1,2,2,2],'8':[7,5,7,5,7],'9':[7,5,7,1,6],'!':[2,2,2,0,2],'?':[6,1,2,0,2],'%':[5,1,2,4,5],"'":[2,2,0,0,0],'.':[0,0,0,0,2],',':[0,0,0,2,4],'-':[0,0,7,0,0],':':[0,2,0,2,0],'#':[5,7,5,7,5],'&':[2,5,2,5,3],' ':[0,0,0,0,0]};
+    const H = {
+      new_years:    { name:"New Year's",      hdr:"HAPPY 2027!", c1:"#FFDD33", c2:"#44EEFF", c3:"#FF66CC", msg:"HAPPY NEW YEAR! CHEERS TO 2027!", intro:["3.. 2.. 1..","CHEERS!"], res:[["FORTUNE!","YEAR OF EPIC TRAVEL & BIG ADVENTURES!"],["CHEERS!","BEST YEAR EVER LOADING... 100%!"]] },
+      mlk:          { name:"MLK Jr. Day",     hdr:"MLK DAY",     c1:"#FFCC44", c2:"#FFFFFF", c3:"#66BBFF", msg:"HONORING DR. MARTIN LUTHER KING JR.", intro:["MLK QUOTE","LOADING..."], res:[["DREAM!","THE TIME IS ALWAYS RIGHT TO DO WHAT IS RIGHT."],["PEACE!","FAITH IS TAKING THE FIRST STEP IN THE DARK."]] },
+      groundhog:    { name:"Groundhog Day",   hdr:"GROUNDHOG",   c1:"#CC9955", c2:"#66DD55", c3:"#FFEE55", msg:"HAPPY GROUNDHOG DAY! SHADOW OR SPRING?", intro:["PEEKING...","SHADOW?"], res:[["SHADOW!","SHADOW! 6 MORE WEEKS OF WINTER!"],["NO SHADOW!","NO SHADOW! EARLY SPRING IS HERE!"]] },
+      valentines:   { name:"Valentine's",     hdr:"LOVE DAY!",   c1:"#FF4488", c2:"#FF99CC", c3:"#FF3355", msg:"HAPPY VALENTINE'S DAY! LOVE YOU ALL!", intro:["LOVE METER","CHARGING!"], res:[["100% LOVE!","100% PURE LOVE! EXTRA CHOCOLATE FOR YOU!"],["BE MINE!","YOU STOLE A PIZZA MY HEART! XOXO!"]] },
+      mardi_gras:   { name:"Mardi Gras",      hdr:"MARDI GRAS",  c1:"#BB55FF", c2:"#FFCC00", c3:"#22DD55", msg:"LAISSEZ LES BONS TEMPS ROULER! KING CAKE!", intro:["KING CAKE","SLICING..."], res:[["BABY FOUND!","YOU FOUND THE KING CAKE BABY! YOU BUY NEXT YEAR!"],["KING CAKE!","NO BABY THIS SLICE - JUST DELICIOUS KING CAKE!"]] },
+      st_patricks:  { name:"St. Patrick's",   hdr:"ST. PAT'S!",  c1:"#33EE55", c2:"#FFDD22", c3:"#55FF88", msg:"HAPPY ST. PATRICK'S DAY! FEELING LUCKY!", intro:["LUCK CHECK","SPINNING!"], res:[["JACKPOT!","POT OF GOLD FOUND! 100% IRISH LUCK TODAY!"],["4-LEAF!","RARE FOUR-LEAF CLOVER! EXTRA LUCK UNLOCKED!"]] },
+      easter:       { name:"Easter",          hdr:"EASTER!",     c1:"#FF88DD", c2:"#66EEFF", c3:"#FFEE66", msg:"HAPPY EASTER! TIME FOR THE EGG HUNT!", intro:["EGG HUNT!","SEARCHING"], res:[["GOLD EGG!","GOLDEN EGG FOUND! JACKPOT PRIZE INSIDE!"],["CHOCOLATE!","GIANT CHOCOLATE BUNNY FOUND IN THE BASKET!"]] },
+      mothers_day:  { name:"Mother's Day",    hdr:"MOM'S DAY!",  c1:"#EE55FF", c2:"#FF77BB", c3:"#FFDD66", msg:"HAPPY MOTHER'S DAY BEKAH! YOU'RE THE BEST!", intro:["MOM PERK","UNLOCKING"], res:[["MOM PERK!","BREAKFAST IN BED APPROVED! RELAX BEKAH!"],["VIP MOM!","ZERO CHORES ALL DAY - OFFICIAL MOM PASS!"]] },
+      memorial_day: { name:"Memorial Day",    hdr:"MEMORIAL",    c1:"#FF4444", c2:"#FFFFFF", c3:"#4488FF", msg:"REMEMBERING & HONORING OUR HEROES.", intro:["REMEMBER","& HONOR"], res:[["HONOR","REMEMBERING THOSE WHO GAVE EVERYTHING."],["GRATEFUL","LAND OF THE FREE, BECAUSE OF THE BRAVE."]] },
+      juneteenth:   { name:"Juneteenth",      hdr:"JUNETEENTH",  c1:"#FFCC22", c2:"#FF3333", c3:"#33DD55", msg:"HAPPY JUNETEENTH! CELEBRATING FREEDOM DAY!", intro:["FREEDOM","DAY 1865"], res:[["FREEDOM!","JUNE 19, 1865 - CELEBRATING FREEDOM DAY!"],["UNITY!","HONORING LIBERTY, RESILIENCE & COMMUNITY!"]] },
+      fathers_day:  { name:"Father's Day",    hdr:"DAD'S DAY!",  c1:"#44AAFF", c2:"#FFCC22", c3:"#55EEFF", msg:"HAPPY FATHER'S DAY GORDON! #1 DAD!", intro:["DAD JOKE","LOADING..."], res:[["DAD JOKE!","WHY DON'T EGGS TELL JOKES? THEY'D CRACK UP!"],["DAD JOKE!","WHAT DO YOU CALL FAKE SPAGHETTI? AN IMPASTA!"],["DAD JOKE!","BOOK ON ANTI-GRAVITY: CAN'T PUT IT DOWN!"]] },
+      july4:        { name:"July 4th",        hdr:"JULY 4TH!",   c1:"#FF3344", c2:"#FFFFFF", c3:"#4499FF", msg:"HAPPY 4TH OF JULY! LET FREEDOM RING!", intro:["GRAND","FINALE!"], res:[["USA! USA!","GRAND FINALE FIREWORKS! HAPPY 4TH OF JULY!"]] },
+      veterans_day: { name:"Veterans Day",    hdr:"VETERANS",    c1:"#4499FF", c2:"#FFFFFF", c3:"#FF4444", msg:"THANK YOU TO ALL WHO SERVED!", intro:["SALUTE!","THANK YOU"], res:[["THANK YOU","THANK YOU TO ALL VETERANS FOR YOUR SERVICE!"],["SALUTE!","HONORING OUR HEROES TODAY & EVERY DAY!"]] },
+      thanksgiving: { name:"Thanksgiving",    hdr:"THANKFUL!",   c1:"#FF8822", c2:"#FFCC33", c3:"#FF5522", msg:"HAPPY THANKSGIVING! GOBBLE TIL YOU WOBBLE!", intro:["GOBBLE!","THANKFUL"], res:[["GOBBLE!","TURKEY APPROVED! EXTRA PUMPKIN PIE FOR YOU!"],["THANKFUL!","SO GRATEFUL FOR THIS AWESOME FAMILY!"]] }
     };
 
-    const CUR_YEAR = new Date().getFullYear();
+    let cur = 'groundhog', start = performance.now(), burstStart = 0, roll = 0;
+    const hbtns = document.getElementById('hbtns');
+    Object.keys(H).forEach(k => {
+      const b = document.createElement('button');
+      b.textContent = H[k].name;
+      if (k === cur) b.classList.add('active');
+      b.onclick = () => {
+        cur = k; burstStart = 0; start = performance.now();
+        hbtns.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        document.getElementById('label').textContent = H[k].name;
+      };
+      hbtns.appendChild(b);
+    });
+    document.getElementById('label').textContent = H[cur].name;
+    document.getElementById('btn-select').onclick = () => { burstStart = performance.now(); roll++; };
 
-    const HOLIDAYS = [
-      { key: 'new_years',    name: "New Year's",      art: 'Animated fireworks & confetti' },
-      { key: 'mlk',          name: 'MLK Jr. Day',     art: 'Animated white & gold dove' },
-      { key: 'groundhog',    name: 'Groundhog Day',   art: 'Groundhog peeking from its burrow' },
-      { key: 'valentines',   name: "Valentine's Day", art: 'Pulsing pixel heart' },
-      { key: 'mardi_gras',   name: 'Mardi Gras',      art: 'Purple/gold/green masquerade mask' },
-      { key: 'st_patricks',  name: "St. Patrick's",   art: 'Animated shamrock' },
-      { key: 'easter',       name: 'Easter',          art: 'Hopping bunny & pastel eggs' },
-      { key: 'mothers_day',  name: "Mother's Day",    art: 'Blooming purple/pink flower' },
-      { key: 'memorial_day', name: 'Memorial Day',    art: 'Waving US flag' },
-      { key: 'juneteenth',   name: 'Juneteenth',      art: 'Red/gold/green freedom starburst' },
-      { key: 'fathers_day',  name: "Father's Day",    art: 'Golden trophy & dad jokes' },
-      { key: 'july4',        name: 'July 4th',        art: 'Red/white/blue fireworks' },
-      { key: 'veterans_day', name: 'Veterans Day',    art: 'Waving US flag' },
-      { key: 'thanksgiving', name: 'Thanksgiving',    art: 'Animated turkey' }
-    ];
-
-    function header_for(k) {
-      switch (k) {
-        case 'new_years':    return 'HAPPY ' + CUR_YEAR + '!';
-        case 'mlk':          return 'MLK DAY';
-        case 'groundhog':    return 'GROUNDHOG';
-        case 'valentines':   return 'LOVE DAY!';
-        case 'mardi_gras':   return 'MARDI GRAS';
-        case 'st_patricks':  return "ST. PAT'S!";
-        case 'easter':       return 'EASTER!';
-        case 'mothers_day':  return "MOM'S DAY!";
-        case 'memorial_day': return 'MEMORIAL';
-        case 'juneteenth':   return 'JUNETEENTH';
-        case 'fathers_day':  return "DAD'S DAY!";
-        case 'july4':        return 'JULY 4TH!';
-        case 'veterans_day': return 'VETERANS';
-        case 'thanksgiving': return 'THANKFUL!';
-        default:             return 'CELEBRATE!';
-      }
+    function grid(){ return Array.from({length:16},()=>Array(52).fill(null)); }
+    function px(g,x,y,c){ if(x>=0&&x<52&&y>=0&&y<16) g[y][x]=c; }
+    function rect(g,x,y,w,h,c){ for(let j=0;j<h;j++) for(let i=0;i<w;i++) px(g,x+i,y+j,c); }
+    function tw(s){ return Math.max(0, s.length*4-1); }
+    function txt(g,x,yb,s,c){ let cx=x; for(const ch of s.toUpperCase()){ const b=F[ch]||F[' ']; for(let r=0;r<5;r++) for(let k=0;k<3;k++) if((b[r]>>(2-k))&1) px(g,cx+k,yb-5+r,c); cx+=4; } }
+    function fw(g,cx,cy,t,c1,c2){ const r=Math.floor(t/130)%5; if(r===0){ px(g,cx,cy,'#FFF'); return; } const c=r<3?c1:c2, d=Math.floor(r*2/3); [[-r,0],[r,0],[0,-r],[0,r]].forEach(([a,b])=>px(g,cx+a,cy+b,c)); [[-d,-d],[d,-d],[-d,d],[d,d]].forEach(([a,b])=>px(g,cx+a,cy+b,c2)); }
+    function drawIcon(g,k,ox,oy,t){
+      if(k==='new_years'||k==='july4'){ fw(g,ox+4,oy+5,t,H[k].c1,H[k].c2); }
+      else if(k==='valentines'){ const c=(Math.floor(t/260)%2===0)?'#FF2266':'#FF5599'; rect(g,ox+1,oy+2,3,2,c); rect(g,ox+5,oy+2,3,2,c); rect(g,ox,oy+3,9,2,c); rect(g,ox+1,oy+5,7,2,c); rect(g,ox+2,oy+7,5,1,c); rect(g,ox+3,oy+8,3,1,c); px(g,ox+4,oy+9,c); px(g,ox+2,oy+3,'#FF99CC'); }
+      else if(k==='groundhog'){ const pk=(Math.floor(t/450)%2); rect(g,ox,oy+7,9,3,'#553311'); rect(g,ox+1,oy+6,7,1,'#774422'); rect(g,ox+2,oy+2+pk,5,4,'#AA7744'); px(g,ox+3,oy+3+pk,'#111'); px(g,ox+5,oy+3+pk,'#111'); px(g,ox+4,oy+4+pk,'#FFCCAA'); }
+      else if(k==='mardi_gras'){ rect(g,ox+1,oy+3,7,4,'#AA33FF'); px(g,ox,oy+4,'#FFCC00'); px(g,ox+8,oy+4,'#FFCC00'); rect(g,ox+2,oy+4,2,2,null); rect(g,ox+5,oy+4,2,2,null); px(g,ox+4,oy+1+(Math.floor(t/220)%2),'#FFCC00'); px(g,ox+3,oy+2,'#22DD55'); px(g,ox+5,oy+2,'#22DD55'); }
+      else if(k==='st_patricks'){ rect(g,ox+3,oy+1,3,3,'#22DD44'); rect(g,ox+1,oy+4,3,3,'#55FF77'); rect(g,ox+5,oy+4,3,3,'#55FF77'); rect(g,ox+4,oy+4,1,5,'#118822'); }
+      else if(k==='easter'){ const hp=(Math.floor(t/300)%2); rect(g,ox+2,oy+hp,2,3,'#FFF'); rect(g,ox+5,oy+hp,2,3,'#FFF'); rect(g,ox+2,oy+3+hp,5,5,'#FFF'); px(g,ox+3,oy+4+hp,'#222'); px(g,ox+5,oy+4+hp,'#222'); px(g,ox+1,oy+8,'#66EEFF'); px(g,ox+7,oy+8,'#FFEE55'); }
+      else if(k==='mothers_day'){ const p=(Math.floor(t/300)%2===0)?'#FF55BB':'#DD44FF'; rect(g,ox+4,oy+5,1,5,'#22CC44'); rect(g,ox+3,oy+1,3,2,p); rect(g,ox+3,oy+5,3,2,p); rect(g,ox+1,oy+3,2,2,p); rect(g,ox+6,oy+3,2,2,p); rect(g,ox+3,oy+3,3,2,'#FFEE33'); }
+      else if(k==='fathers_day'){ const col=(Math.floor(t/240)%2===0)?'#FFCC22':'#FFEE55'; rect(g,ox+2,oy+1,5,4,col); px(g,ox+1,oy+2,col); px(g,ox+7,oy+2,col); rect(g,ox+3,oy+5,3,1,col); rect(g,ox+4,oy+6,1,2,col); rect(g,ox+2,oy+8,5,2,'#CC8811'); }
+      else if(k==='memorial_day'||k==='veterans_day'){ const w=(Math.floor(t/200)%2); for(let c=0;c<9;c++){ const dy=((c+w)%3===0)?0:1; for(let r=0;r<7;r++){ let col=(r%2===0)?'#FF2222':'#FFF'; if(c<4&&r<4) col=((c+r)%2===0)?'#2255FF':'#FFF'; px(g,ox+c,oy+1+r+dy,col); } } }
+      else if(k==='thanksgiving'){ const fc=['#FF3322','#FF8800','#FFCC11','#CC4400','#FF6600']; const ph=Math.floor(t/250)%5; [[1,3],[2,2],[4,1],[6,2],[7,3]].forEach(([a,b],i)=>px(g,ox+a,oy+b,fc[(i+ph)%5])); rect(g,ox+2,oy+4,5,4,'#884411'); rect(g,ox+3,oy+3,3,2,'#AA5522'); px(g,ox+4,oy+5,'#FF2222'); px(g,ox+4,oy+4,'#FFCC00'); }
+      else if(k==='mlk'){ const fl=Math.floor(t/240)%2; rect(g,ox+2,oy+5,5,2,'#FFF'); px(g,ox+7,oy+4,'#FFF'); px(g,ox+8,oy+4,'#FFCC44'); if(fl===0) rect(g,ox+3,oy+2,2,3,'#FFF'); else rect(g,ox+3,oy+4,3,1,'#AADDFF'); }
+      else { const cs=['#FF2222','#FFCC22','#22CC44','#FFF']; const ph=Math.floor(t/180)%4; px(g,ox+4,oy+5,cs[ph]); for(let r=1;r<=3;r++){ const c=cs[(ph+r)%4]; px(g,ox+4-r,oy+5,c); px(g,ox+4+r,oy+5,c); px(g,ox+4,oy+5-r,c); px(g,ox+4,oy+5+r,c); } }
     }
 
-    function header_color(k) {
-      switch (k) {
-        case 'new_years':    return 0xFFDD33;
-        case 'mlk':          return 0xFFCC44;
-        case 'groundhog':    return 0xCC9955;
-        case 'valentines':   return 0xFF4488;
-        case 'mardi_gras':   return 0xBB55FF;
-        case 'st_patricks':  return 0x33EE55;
-        case 'easter':       return 0xFF88DD;
-        case 'mothers_day':  return 0xEE55FF;
-        case 'memorial_day': return 0xFF4444;
-        case 'juneteenth':   return 0xFFCC22;
-        case 'fathers_day':  return 0x44AAFF;
-        case 'july4':        return 0xFF3344;
-        case 'veterans_day': return 0x4499FF;
-        case 'thanksgiving': return 0xFF8822;
-        default:             return 0xFFFFFF;
-      }
-    }
-
-    function text_color(k, idx) {
-      const even = (idx % 2 === 0);
-      switch (k) {
-        case 'new_years':    return even ? 0x44EEFF : 0xFF66CC;
-        case 'mlk':          return even ? 0xFFFFFF : 0x66BBFF;
-        case 'groundhog':    return even ? 0x66DD55 : 0xFFEE55;
-        case 'valentines':   return even ? 0xFF99CC : 0xFF3355;
-        case 'mardi_gras':   return even ? 0xFFCC00 : 0x22DD55;
-        case 'st_patricks':  return even ? 0xFFDD22 : 0x55FF88;
-        case 'easter':       return even ? 0x66EEFF : 0xFFEE66;
-        case 'mothers_day':  return even ? 0xFF77BB : 0xFFDD66;
-        case 'memorial_day': return even ? 0xFFFFFF : 0x4488FF;
-        case 'juneteenth':   return even ? 0xFF3333 : 0x33DD55;
-        case 'fathers_day':  return even ? 0xFFCC22 : 0x55EEFF;
-        case 'july4':        return even ? 0xFFFFFF : 0x4499FF;
-        case 'veterans_day': return even ? 0xFFFFFF : 0xFF4444;
-        case 'thanksgiving': return even ? 0xFFCC33 : 0xFF5522;
-        default:             return 0xFFFFFF;
-      }
-    }
-
-    function messages_for(k) {
-      switch (k) {
-        case 'new_years':
-          return [
-            'HAPPY NEW YEAR! CHEERS TO ' + CUR_YEAR + '!',
-            'POP THE CONFETTI! BEST YEAR YET!',
-            '3... 2... 1... HAPPY NEW YEAR!'
-          ];
-        case 'mlk':
-          return [
-            'HONORING DR. MARTIN LUTHER KING JR.',
-            'I HAVE A DREAM! PEACE, LOVE & JUSTICE.',
-            'DARKNESS CANNOT DRIVE OUT DARKNESS; ONLY LIGHT CAN.'
-          ];
-        case 'groundhog':
-          return [
-            'HAPPY GROUNDHOG DAY! SHADOW OR SPRING?',
-            'PEEKING OUT OF THE BURROW! EARLY SPRING PLEASE!',
-            'PUNXSUTAWNEY PHIL IS ON THE CLOCK!'
-          ];
-        case 'valentines':
-          return [
-            "HAPPY VALENTINE'S DAY! LOVE YOU ALL!",
-            'SENDING PIXEL HEARTS & CHOCOLATE!',
-            'ALL YOU NEED IS LOVE... AND GOOD SNACKS!'
-          ];
-        case 'mardi_gras':
-          return [
-            'LAISSEZ LES BONS TEMPS ROULER!',
-            'HAPPY MARDI GRAS! PASS THE KING CAKE!',
-            'PURPLE, GREEN & GOLD! THROW ME SOME BEADS!'
-          ];
-        case 'st_patricks':
-          return [
-            "HAPPY ST. PATRICK'S DAY! FEELING LUCKY!",
-            'WEAR GREEN OR GET PINCHED!',
-            'FOLLOW THE RAINBOW TO THE POT OF GOLD!'
-          ];
-        case 'easter':
-          return [
-            'HAPPY EASTER! TIME FOR THE EGG HUNT!',
-            "HOPPY EASTER! DON'T EAT ALL THE JELLY BEANS!",
-            'SPRING VIBES & BUNNY HOPS!'
-          ];
-        case 'mothers_day':
-          return [
-            "HAPPY MOTHER'S DAY BEKAH! YOU'RE THE BEST!",
-            'THANK YOU FOR EVERYTHING MOM! WE LOVE YOU!',
-            'FLOWERS, RELAXING & ZERO CHORES TODAY!'
-          ];
-        case 'memorial_day':
-          return [
-            'REMEMBERING & HONORING OUR HEROES.',
-            'MEMORIAL DAY — LAND OF THE FREE, BECAUSE OF THE BRAVE.'
-          ];
-        case 'juneteenth':
-          return [
-            'HAPPY JUNETEENTH! CELEBRATING FREEDOM DAY!',
-            'HONORING HISTORY, LIBERTY & COMMUNITY!'
-          ];
-        case 'fathers_day':
-          return [
-            "HAPPY FATHER'S DAY GORDON! #1 DAD!",
-            "DAD JOKE LOADING... PLEASE WAIT... HI WAIT, I'M DAD!",
-            'BEST DAD EVER! TIME FOR DISC GOLF & POOL!'
-          ];
-        case 'july4':
-          return [
-            'HAPPY 4TH OF JULY! LET FREEDOM RING!',
-            'FIREWORKS, POOL & SUMMER FUN! USA!',
-            'RED, WHITE & BLUE ALL DAY LONG!'
-          ];
-        case 'veterans_day':
-          return [
-            'THANK YOU TO ALL WHO SERVED!',
-            'HONORING OUR VETERANS TODAY & ALWAYS.'
-          ];
-        case 'thanksgiving':
-          return [
-            'HAPPY THANKSGIVING! GOBBLE TIL YOU WOBBLE!',
-            'GRATEFUL FOR FAMILY, FRIENDS & PUMPKIN PIE!',
-            'PASS THE GRAVY & EXTRA STUFFING!'
-          ];
-        default:
-          return ['HAPPY HOLIDAYS!'];
-      }
-    }
-
-    let holidayKey = 'valentines';
-    let phaseMode = 'auto'; // 'auto' | 'scene' | 'scroll'
-    let isLarge = true;
-    let startMs = performance.now();
-    let burstMode = false, burstStartMs = 0;
-    let showCount = 0;
-    let W = 52, H = 16, fb = new Uint32Array(W * H);
-
-    function clear() { fb.fill(0); }
-    function pixel(x, y, col) {
-      x = Math.floor(x); y = Math.floor(y);
-      if (x >= 0 && x < W && y >= 0 && y < H) fb[y * W + x] = col;
-    }
-    function rect_fill(x, y, w, h, col) {
-      for (let dy = 0; dy < h; dy++)
-        for (let dx = 0; dx < w; dx++)
-          pixel(x + dx, y + dy, col);
-    }
-    function text_ink_width(str) {
-      let w = 0;
-      for (let i = 0; i < str.length; i++) {
-        const g = FONT[str[i].toUpperCase()] || FONT[' '];
-        w += g[0].length + (i < str.length - 1 ? 1 : 0);
-      }
-      return w;
-    }
-    function text(x, y, str, col) {
-      let cx = Math.floor(x), topY = Math.floor(y) - 4;
-      for (let i = 0; i < str.length; i++) {
-        const g = FONT[str[i].toUpperCase()] || FONT[' '];
-        const gw = g[0].length;
-        for (let r = 0; r < 5; r++)
-          for (let c = 0; c < gw; c++)
-            if (g[r][c] === '1') pixel(cx + c, topY + r, col);
-        cx += gw + 1;
-      }
-    }
-
-    // ---------------- ICON ARTISTS (9x10) ----------------
-    function draw_firework(cx, cy, t, col1, col2) {
-      const r = Math.floor(t / 130) % 5;
-      if (r === 0) {
-        pixel(cx, cy, 0xFFFFFF);
-      } else {
-        const c = (r < 3) ? col1 : col2;
-        pixel(cx - r, cy, c);
-        pixel(cx + r, cy, c);
-        pixel(cx, cy - r, c);
-        pixel(cx, cy + r, c);
-        const d = Math.floor((r * 2) / 3);
-        pixel(cx - d, cy - d, col2);
-        pixel(cx + d, cy - d, col2);
-        pixel(cx - d, cy + d, col2);
-        pixel(cx + d, cy + d, col2);
-      }
-    }
-
-    function draw_heart(ox, oy, t) {
-      const pulse = Math.floor(t / 260) % 2;
-      const c = (pulse === 0) ? 0xFF2266 : 0xFF5599;
-      const hi = 0xFF99CC;
-      rect_fill(ox + 1, oy + 2, 3, 2, c);
-      rect_fill(ox + 5, oy + 2, 3, 2, c);
-      rect_fill(ox + 0, oy + 3, 9, 2, c);
-      rect_fill(ox + 1, oy + 5, 7, 2, c);
-      rect_fill(ox + 2, oy + 7, 5, 1, c);
-      rect_fill(ox + 3, oy + 8, 3, 1, c);
-      pixel(ox + 4, oy + 9, c);
-      pixel(ox + 2, oy + 3, hi);
-    }
-
-    function draw_shamrock(ox, oy, t) {
-      const g1 = 0x22DD44;
-      const g2 = (Math.floor(t / 240) % 2 === 0) ? 0x55FF77 : 0x11AA33;
-      rect_fill(ox + 3, oy + 1, 3, 3, g1);
-      rect_fill(ox + 1, oy + 4, 3, 3, g2);
-      rect_fill(ox + 5, oy + 4, 3, 3, g2);
-      rect_fill(ox + 4, oy + 4, 1, 5, 0x118822);
-      pixel(ox + 3, oy + 9, 0x118822);
-    }
-
-    function draw_flag(ox, oy, t) {
-      const wave = Math.floor(t / 200) % 2;
-      for (let c = 0; c <= 8; c++) {
-        const dy = (((c + wave) % 3) === 0) ? 0 : 1;
-        for (let r = 0; r <= 6; r++) {
-          let col = (r % 2 === 0) ? 0xFF2222 : 0xFFFFFF;
-          if (c < 4 && r < 4) {
-            col = ((c + r) % 2 === 0) ? 0x2255FF : 0xFFFFFF;
+    function render(now){
+      const g = grid(), info = H[cur], t = now - start;
+      if(burstStart){
+        const dt = now - burstStart;
+        const r = info.res[roll % info.res.length];
+        const totalMs = 1200 + (tw(r[1]) + 46) * 48;
+        if(dt >= totalMs){ burstStart = 0; }
+        else if(dt < 1200){
+          if(cur==='july4'||cur==='new_years'){ fw(g,11,7,dt,info.c1,info.c2); fw(g,26,6,dt+180,info.c2,info.c3); fw(g,41,8,dt+360,info.c3,info.c1); }
+          else {
+            drawIcon(g,cur,1,3,dt*2); rect(g,12,1,1,14,'#262040');
+            txt(g,Math.max(13,13+Math.floor((39-tw(info.intro[0]))/2)),6,info.intro[0],info.c1);
+            txt(g,Math.max(13,13+Math.floor((39-tw(info.intro[1]))/2)),14,info.intro[1],info.c2);
           }
-          pixel(ox + c, oy + 1 + r + dy, col);
-        }
-      }
-    }
-
-    function draw_turkey(ox, oy, t) {
-      const feathers = [0xFF3322, 0xFF8800, 0xFFCC11, 0xCC4400, 0xFF6600];
-      const ph = Math.floor(t / 250) % 5;
-      pixel(ox + 1, oy + 3, feathers[(0 + ph) % 5]);
-      pixel(ox + 2, oy + 2, feathers[(1 + ph) % 5]);
-      pixel(ox + 4, oy + 1, feathers[(2 + ph) % 5]);
-      pixel(ox + 6, oy + 2, feathers[(3 + ph) % 5]);
-      pixel(ox + 7, oy + 3, feathers[(4 + ph) % 5]);
-      rect_fill(ox + 2, oy + 4, 5, 4, 0x884411);
-      rect_fill(ox + 3, oy + 3, 3, 2, 0xAA5522);
-      pixel(ox + 4, oy + 5, 0xFF2222);
-      pixel(ox + 4, oy + 4, 0xFFCC00);
-      pixel(ox + 3, oy + 8, 0xFFAA00);
-      pixel(ox + 5, oy + 8, 0xFFAA00);
-    }
-
-    function draw_groundhog(ox, oy, t) {
-      const peek = (Math.floor(t / 450) % 2 === 0) ? 0 : 1;
-      rect_fill(ox + 0, oy + 7, 9, 3, 0x553311);
-      rect_fill(ox + 1, oy + 6, 7, 1, 0x774422);
-      rect_fill(ox + 2, oy + 2 + peek, 5, 4, 0xAA7744);
-      pixel(ox + 2, oy + 1 + peek, 0x885522);
-      pixel(ox + 6, oy + 1 + peek, 0x885522);
-      pixel(ox + 3, oy + 3 + peek, 0x111111);
-      pixel(ox + 5, oy + 3 + peek, 0x111111);
-      pixel(ox + 4, oy + 4 + peek, 0xFFCCAA);
-    }
-
-    function draw_bunny(ox, oy, t) {
-      const hop = (Math.floor(t / 300) % 2 === 0) ? 0 : 1;
-      rect_fill(ox + 2, oy + 0 + hop, 2, 3, 0xFFFFFF);
-      rect_fill(ox + 5, oy + 0 + hop, 2, 3, 0xFFFFFF);
-      pixel(ox + 3, oy + 1 + hop, 0xFF99CC);
-      pixel(ox + 5, oy + 1 + hop, 0xFF99CC);
-      rect_fill(ox + 2, oy + 3 + hop, 5, 5, 0xFFFFFF);
-      pixel(ox + 3, oy + 4 + hop, 0x222222);
-      pixel(ox + 5, oy + 4 + hop, 0x222222);
-      pixel(ox + 4, oy + 5 + hop, 0xFF77AA);
-      pixel(ox + 1, oy + 8, 0x66EEFF);
-      pixel(ox + 7, oy + 8, 0xFFEE55);
-    }
-
-    function draw_flower(ox, oy, t) {
-      const p = (Math.floor(t / 300) % 2 === 0) ? 0xFF55BB : 0xDD44FF;
-      rect_fill(ox + 4, oy + 5, 1, 5, 0x22CC44);
-      pixel(ox + 3, oy + 7, 0x22CC44);
-      pixel(ox + 5, oy + 8, 0x22CC44);
-      rect_fill(ox + 3, oy + 1, 3, 2, p);
-      rect_fill(ox + 3, oy + 5, 3, 2, p);
-      rect_fill(ox + 1, oy + 3, 2, 2, p);
-      rect_fill(ox + 6, oy + 3, 2, 2, p);
-      rect_fill(ox + 3, oy + 3, 3, 2, 0xFFEE33);
-    }
-
-    function draw_trophy(ox, oy, t) {
-      const g = (Math.floor(t / 240) % 2 === 0) ? 0xFFCC22 : 0xFFEE55;
-      rect_fill(ox + 2, oy + 1, 5, 4, g);
-      pixel(ox + 1, oy + 2, g);
-      pixel(ox + 7, oy + 2, g);
-      rect_fill(ox + 3, oy + 5, 3, 1, g);
-      rect_fill(ox + 4, oy + 6, 1, 2, g);
-      rect_fill(ox + 2, oy + 8, 5, 2, 0xCC8811);
-    }
-
-    function draw_mask(ox, oy, t) {
-      const p = 0xAA33FF, g = 0xFFCC00, gr = 0x22DD55;
-      rect_fill(ox + 1, oy + 3, 7, 4, p);
-      pixel(ox + 0, oy + 4, g);
-      pixel(ox + 8, oy + 4, g);
-      rect_fill(ox + 2, oy + 4, 2, 2, 0x000000);
-      rect_fill(ox + 5, oy + 4, 2, 2, 0x000000);
-      const f = Math.floor(t / 220) % 2;
-      pixel(ox + 4, oy + 1 + f, g);
-      pixel(ox + 3, oy + 2, gr);
-      pixel(ox + 5, oy + 2, gr);
-    }
-
-    function draw_dove(ox, oy, t) {
-      const flap = Math.floor(t / 240) % 2;
-      const w = 0xFFFFFF, g = 0xFFCC44;
-      rect_fill(ox + 2, oy + 5, 5, 2, w);
-      pixel(ox + 7, oy + 4, w);
-      pixel(ox + 8, oy + 4, g);
-      if (flap === 0) {
-        rect_fill(ox + 3, oy + 2, 2, 3, w);
-        pixel(ox + 2, oy + 1, 0xAADDFF);
-      } else {
-        rect_fill(ox + 3, oy + 4, 3, 1, 0xAADDFF);
-      }
-      pixel(ox + 1, oy + 6, 0xAADDFF);
-    }
-
-    function draw_starburst(ox, oy, t) {
-      const cols = [0xFF2222, 0xFFCC22, 0x22CC44, 0xFFFFFF];
-      const ph = Math.floor(t / 180) % 4;
-      const cx = ox + 4, cy = oy + 5;
-      pixel(cx, cy, cols[ph]);
-      for (let r = 1; r <= 3; r++) {
-        const c = cols[(ph + r) % 4];
-        pixel(cx - r, cy, c);
-        pixel(cx + r, cy, c);
-        pixel(cx, cy - r, c);
-        pixel(cx, cy + r, c);
-      }
-    }
-
-    function draw_icon_large(k, ox, oy, t) {
-      switch (k) {
-        case 'new_years':    draw_firework(ox + 4, oy + 5, t, 0xFFDD33, 0x44EEFF); break;
-        case 'july4':        draw_firework(ox + 4, oy + 5, t, 0xFF2233, 0x4488FF); break;
-        case 'valentines':   draw_heart(ox, oy, t); break;
-        case 'st_patricks':  draw_shamrock(ox, oy, t); break;
-        case 'memorial_day':
-        case 'veterans_day': draw_flag(ox, oy, t); break;
-        case 'thanksgiving': draw_turkey(ox, oy, t); break;
-        case 'groundhog':    draw_groundhog(ox, oy, t); break;
-        case 'easter':       draw_bunny(ox, oy, t); break;
-        case 'mothers_day':  draw_flower(ox, oy, t); break;
-        case 'fathers_day':  draw_trophy(ox, oy, t); break;
-        case 'mardi_gras':   draw_mask(ox, oy, t); break;
-        case 'mlk':          draw_dove(ox, oy, t); break;
-        case 'juneteenth':   draw_starburst(ox, oy, t); break;
-        default:             draw_firework(ox + 4, oy + 5, t, 0xFFDD33, 0xFF55BB); break;
-      }
-    }
-
-    function draw_scene_large(k, t) {
-      const c1 = header_color(k);
-      const c2 = text_color(k, 0);
-      const c3 = text_color(k, 1);
-
-      if (k === 'new_years' || k === 'july4') {
-        draw_firework(11, 7, t, c1, c2);
-        draw_firework(26, 6, t + 260, c2, c3);
-        draw_firework(41, 8, t + 520, c3, c1);
-      } else {
-        draw_icon_large(k, 21, 3, t);
-        const pts = [[5,3],[11,11],[15,4],[36,4],[41,11],[46,3],[8,7],[44,7]];
-        for (let i = 0; i < pts.length; i++) {
-          const ph = (Math.floor(t / 220) + i) % 3;
-          const col = (ph === 0) ? c1 : ((ph === 1) ? c2 : c3);
-          pixel(pts[i][0], pts[i][1], col);
-        }
-        for (let x = 0; x <= 51; x++) {
-          const c = ((Math.floor(x / 4) + Math.floor(t / 150)) % 2 === 0) ? c1 : c2;
-          pixel(x, 15, c);
-        }
-      }
-    }
-
-    function draw_burst(k, dt) {
-      const c1 = header_color(k);
-      const c2 = text_color(k, 0);
-      const c3 = text_color(k, 1);
-      if (isLarge) {
-        draw_firework(12, 7, dt, c1, c2);
-        draw_firework(26, 7, dt + 200, c2, c3);
-        draw_firework(40, 7, dt + 400, c3, c1);
-      } else {
-        draw_firework(7, 4, dt, c1, c2);
-        draw_firework(16, 4, dt + 200, c2, c3);
-        draw_firework(25, 4, dt + 400, c3, c1);
-      }
-    }
-
-    const canvas = document.getElementById('matrix');
-    const ctx = canvas.getContext('2d');
-    function paintCanvas() {
-      const pitch = isLarge ? 14 : 22;
-      const cw = W * pitch, ch = H * pitch;
-      if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-      ctx.fillStyle = '#07090e';
-      ctx.fillRect(0, 0, cw, ch);
-      const pad = isLarge ? 1.8 : 2.6, size = pitch - pad * 2, rad = isLarge ? 2.5 : 3.5;
-      for (let y = 0; y < H; y++) {
-        for (let x = 0; x < W; x++) {
-          const col = fb[y * W + x], px = x * pitch + pad, py = y * pitch + pad;
-          if (col === 0) {
-            ctx.fillStyle = '#141925';
-            ctx.beginPath(); ctx.roundRect(px, py, size, size, rad); ctx.fill();
-          } else {
-            const r = (col >> 16) & 255, g = (col >> 8) & 255, b = col & 255;
-            ctx.shadowColor = `rgba(${r},${g},${b},0.65)`;
-            ctx.shadowBlur = isLarge ? 7 : 9;
-            ctx.fillStyle = `rgb(${r},${g},${b})`;
-            ctx.beginPath(); ctx.roundRect(px, py, size, size, rad); ctx.fill();
-            ctx.shadowBlur = 0;
-          }
-        }
-      }
-    }
-
-    function renderFrame(now) {
-      clear();
-      const k = holidayKey;
-
-      if (burstMode) {
-        const dt = now - burstStartMs;
-        if (dt > 2800) {
-          burstMode = false;
-          startMs = now;
-          updateUI();
         } else {
-          draw_burst(k, dt);
-          paintCanvas();
-          requestAnimationFrame(renderFrame);
-          return;
-        }
-      }
-
-      const elapsed = now - startMs;
-      const msgs = messages_for(k);
-      const currentText = msgs[showCount % msgs.length];
-      const textW = text_ink_width(currentText);
-
-      const inScene = (phaseMode === 'scene') || (phaseMode === 'auto' && elapsed < 4400);
-
-      if (inScene) {
-        if (isLarge) {
-          draw_scene_large(k, elapsed);
-        } else {
-          const hdr = header_for(k);
-          let hx = Math.floor((32 - text_ink_width(hdr)) / 2);
-          if (hx < 1) hx = 1;
-          text(hx, 6, hdr, header_color(k));
+          const st = dt - 1200;
+          const isShad = (cur==='groundhog' && (roll%2===0));
+          const col = cur==='groundhog' ? (isShad ? '#55CCFF' : '#55FF66') : info.c2;
+          txt(g,Math.max(13,13+Math.floor((39-tw(r[0]))/2)),6,r[0],cur==='groundhog'?(isShad?'#FFEE33':'#55FF66'):info.c1);
+          txt(g,52-Math.floor(st/48),14,r[1],col);
+          rect(g,0,0,13,16,null); drawIcon(g,cur,1,3,dt);
+          if(cur==='groundhog'){ if(isShad){ rect(g,1,0,2,2,'#FFEE22'); rect(g,8,10,3,2,'#222233'); } else { rect(g,1,1,4,2,'#778899'); } }
+          rect(g,12,1,1,14,'#262040');
         }
       } else {
-        const scrollT = (phaseMode === 'scroll') ? elapsed : (elapsed - 4400);
-        const scrollDoneMs = (textW + W + 16) * 52;
-        if (scrollT >= scrollDoneMs) {
-          showCount++;
-          startMs = now;
-        } else if (isLarge) {
-          const hdr = header_for(k);
-          let hx = 13 + Math.floor((39 - text_ink_width(hdr)) / 2);
-          if (hx < 13) hx = 13;
-          text(hx, 6, hdr, header_color(k));
-
-          const scrollX = 52 - Math.floor(scrollT / 52);
-          text(scrollX, 14, currentText, text_color(k, showCount));
-
-          rect_fill(0, 0, 13, 16, 0x000000);
-          draw_icon_large(k, 1, 3, scrollT);
-          rect_fill(12, 1, 1, 14, 0x262040);
-        } else {
-          const scrollX = 32 - Math.floor(scrollT / 52);
-          text(scrollX, 6, currentText, text_color(k, showCount));
-        }
+        txt(g,Math.max(13,13+Math.floor((39-tw(info.hdr))/2)),6,info.hdr,info.c1);
+        const sx = 52 - (Math.floor(t/52) % (tw(info.msg)+52));
+        txt(g,sx,14,info.msg,info.c2);
+        rect(g,0,0,13,16,null); drawIcon(g,cur,1,3,t); rect(g,12,1,1,14,'#262040');
       }
-
-      paintCanvas();
-      requestAnimationFrame(renderFrame);
+      ctx.fillStyle='#080a10'; ctx.fillRect(0,0,cv.width,cv.height);
+      for(let y=0;y<16;y++) for(let x=0;x<52;x++){ ctx.fillStyle = g[y][x] || '#171b26'; ctx.fillRect(x*12+2, y*12+2, 9, 9); }
+      requestAnimationFrame(render);
     }
-
-    // Build holiday selector buttons
-    const holidayContainer = document.getElementById('holiday-buttons');
-    HOLIDAYS.forEach(h => {
-      const btn = document.createElement('button');
-      btn.className = 'holiday-btn';
-      btn.dataset.key = h.key;
-      btn.textContent = h.name;
-      btn.addEventListener('click', () => {
-        burstMode = false;
-        holidayKey = h.key;
-        showCount = 0;
-        startMs = performance.now();
-        updateUI();
-      });
-      holidayContainer.appendChild(btn);
-    });
-
-    function updateUI() {
-      const meta = HOLIDAYS.find(h => h.key === holidayKey);
-      document.querySelectorAll('.holiday-btn').forEach(b => b.classList.toggle('active', b.dataset.key === holidayKey));
-      document.querySelectorAll('.phase-btn').forEach(b => b.classList.toggle('active', !burstMode && b.dataset.phase === phaseMode));
-      document.querySelectorAll('.res-btn').forEach(b => b.classList.toggle('active', (b.dataset.res === 'large') === isLarge));
-
-      const descEl = document.getElementById('mode-desc');
-      if (burstMode) {
-        descEl.textContent = `${meta.name}: Interactive Select/Knob fireworks celebration burst!`;
-      } else {
-        const phaseLabel = phaseMode === 'scene'
-          ? 'Phase 1 (Full-screen scene)'
-          : phaseMode === 'scroll'
-            ? 'Phase 2 (Icon + scrolling messages)'
-            : 'Auto cycle (4.4s scene → scrolling messages)';
-        descEl.textContent = `${meta.name} — ${meta.art} · ${phaseLabel}`;
-      }
-      document.getElementById('phase-badge').textContent = isLarge ? '52×16 · Ulanzi TC002' : '32×8 · Ulanzi TC001';
-    }
-
-    document.querySelectorAll('.phase-btn').forEach(b => b.addEventListener('click', () => {
-      burstMode = false;
-      phaseMode = b.dataset.phase;
-      startMs = performance.now();
-      updateUI();
-    }));
-
-    document.getElementById('btn-next-msg').addEventListener('click', () => {
-      burstMode = false;
-      phaseMode = 'scroll';
-      showCount++;
-      startMs = performance.now();
-      updateUI();
-    });
-
-    document.getElementById('btn-select').addEventListener('click', () => {
-      burstMode = true;
-      burstStartMs = performance.now();
-      updateUI();
-    });
-
-    document.querySelectorAll('.res-btn').forEach(b => b.addEventListener('click', () => {
-      isLarge = b.dataset.res === 'large';
-      W = isLarge ? 52 : 32;
-      H = isLarge ? 16 : 8;
-      fb = new Uint32Array(W * H);
-      updateUI();
-    }));
-
-    updateUI();
-    requestAnimationFrame(renderFrame);
+    requestAnimationFrame(render);
   </script>
 </body>
 </html>
