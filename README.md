@@ -2,6 +2,8 @@
 
 A native **Berry** app for **AWTRIX NG** (Ulanzi TC002 52×16 & TC001 32×8 / ESP32 LED matrices) driven by Home Assistant via MQTT (`awtrix/celebration`) that celebrates 14 single-day holidays with custom pixel art, animations, and festive scrolling text.
 
+> **[Launch Live Interactive Preview in Browser →](https://gosieg.github.io/awtrix-ng-holidays/)** (preview all 14 holidays, switch phases, toggle 52×16 / 32×8, and test the Select fireworks burst)
+
 ## Previews
 
 | Valentine's Day | Mardi Gras |
