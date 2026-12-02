@@ -1,7 +1,7 @@
 # @name Holiday
 # @desc Day-of holiday pixel art & celebrations via Home Assistant MQTT (52x16 & 32x8)
 # @version 1.0
-# @config test_holiday number "Test (0=MQTT,1=NY,2=MLK,3=GH,4=Val,5=MG,6=StP,7=Eas,8=Mom,9=Mem,10=Jun,11=Dad,12=Jul4,13=Vet,14=Thk)" default=0 min=0 max=14
+# @config test_holiday number "Test holiday (0=Auto, 1-14)" default=0 min=0 max=14
 # @config always_show bool "Always show (preview mode)" default=false
 
 import json
@@ -19,6 +19,7 @@ class Holiday
   # Interactive celebration burst (Select / Knob)
   var burst_mode
   var burst_start_ms
+  var gh_shadow
 
   # Config
   var test_holiday
@@ -34,6 +35,7 @@ class Holiday
     self.text_w = 0
     self.burst_mode = false
     self.burst_start_ms = 0
+    self.gh_shadow = false
 
     self.test_keys = [
       "", "new_years", "mlk", "groundhog", "valentines",
@@ -252,6 +254,7 @@ class Holiday
     if btn == "select" || btn == "knob"
       self.burst_mode = true
       self.burst_start_ms = now_ms()
+      self.gh_shadow = (((now_ms() / 7) + self.show_count) % 2 == 0)
       return true
     end
     return false
@@ -502,8 +505,63 @@ class Holiday
     end
   end
 
+  def draw_groundhog_burst(dt)
+    var is_large = (width() >= 48 && height() >= 16)
+    if dt < 1200
+      if is_large
+        self.draw_groundhog(1, 3, dt)
+        rect_fill(12, 1, 1, 14, 0x262040)
+        text(16, 6, "PEEKING...", 0xCC9955)
+        text(16, 14, "SHADOW?", 0xFFEE55)
+      else
+        text(3, 6, "PEEKING", 0xCC9955)
+      end
+      return
+    end
+
+    var msg = self.gh_shadow ? "SHADOW! 6 MORE WEEKS OF WINTER!" : "NO SHADOW! EARLY SPRING IS HERE!"
+    var col = self.gh_shadow ? 0x55CCFF : 0x55FF66
+    var hdr = self.gh_shadow ? "SHADOW!" : "NO SHADOW!"
+    var st = dt - 1200
+    var mw = text_ink_width(msg)
+
+    if is_large
+      var hx = 13 + (39 - text_ink_width(hdr)) / 2
+      if hx < 13 hx = 13 end
+      text(hx, 6, hdr, self.gh_shadow ? 0xFFEE33 : 0x55FF66)
+      var sx = 52 - (st / 48)
+      text(sx, 14, msg, col)
+      rect_fill(0, 0, 13, 16, 0x000000)
+      self.draw_groundhog(1, 3, dt)
+      if self.gh_shadow
+        # Bright sun top-left + dark shadow cast on mound
+        rect_fill(1, 0, 2, 2, 0xFFEE22)
+        rect_fill(8, 10, 3, 2, 0x222233)
+      else
+        # Soft cloud top-left
+        rect_fill(1, 1, 4, 2, 0x778899)
+      end
+      rect_fill(12, 1, 1, 14, 0x262040)
+      if st >= (mw + 46) * 48
+        self.burst_mode = false
+        self.start_ms = now_ms()
+      end
+    else
+      var sx = 32 - (st / 52)
+      text(sx, 6, msg, col)
+      if st >= (mw + 36) * 52
+        self.burst_mode = false
+        self.start_ms = now_ms()
+      end
+    end
+  end
+
   def draw_burst(k)
     var dt = now_ms() - self.burst_start_ms
+    if k == "groundhog"
+      self.draw_groundhog_burst(dt)
+      return
+    end
     if dt > 2800
       self.burst_mode = false
       self.start_ms = now_ms()
