@@ -32,10 +32,10 @@
     </div>
     <div class="controls" id="hbtns"></div>
     <div class="actions">
-      <button id="btn-left">&lt; Left (Prev)</button>
+      <button id="btn-left">&lt; Left (Prev Msg)</button>
       <button id="btn-select" class="accent">● Select (Interactive)</button>
-      <button id="btn-right">Right (Next) &gt;</button>
-      <span id="hint" style="font-size:13px;color:#94a3b8;">Left/Right cycle messages or exit burst · Knob stays global</span>
+      <button id="btn-right">Right (Next Msg) &gt;</button>
+      <span id="hint" style="font-size:13px;color:#94a3b8;">Left/Right cycle messages within this holiday (or exit burst) · Knob stays global</span>
     </div>
     <div class="bezel"><canvas id="cv" width="624" height="192"></canvas></div>
     <div class="footer">
@@ -47,48 +47,47 @@
     const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
     const F = {'A':[2,5,7,5,5],'B':[6,5,6,5,6],'C':[3,4,4,4,3],'D':[6,5,5,5,6],'E':[7,4,6,4,7],'F':[7,4,6,4,4],'G':[3,4,5,5,3],'H':[5,5,7,5,5],'I':[7,2,2,2,7],'J':[1,1,1,5,2],'K':[5,5,6,5,5],'L':[4,4,4,4,7],'M':[5,7,5,5,5],'N':[6,5,5,5,5],'O':[2,5,5,5,2],'P':[6,5,6,4,4],'Q':[2,5,5,7,3],'R':[6,5,6,5,5],'S':[3,4,2,1,6],'T':[7,2,2,2,2],'U':[5,5,5,5,7],'V':[5,5,5,5,2],'W':[5,5,5,7,5],'X':[5,5,2,5,5],'Y':[5,5,2,2,2],'Z':[7,1,2,4,7],'0':[7,5,5,5,7],'1':[2,6,2,2,7],'2':[6,1,2,4,7],'3':[6,1,2,1,6],'4':[5,5,7,1,1],'5':[7,4,6,1,6],'6':[3,4,7,5,7],'7':[7,1,2,2,2],'8':[7,5,7,5,7],'9':[7,5,7,1,6],'!':[2,2,2,0,2],'?':[6,1,2,0,2],'%':[5,1,2,4,5],"'":[2,2,0,0,0],'.':[0,0,0,0,2],',':[0,0,0,2,4],'-':[0,0,7,0,0],':':[0,2,0,2,0],'#':[5,7,5,7,5],'&':[2,5,2,5,3],' ':[0,0,0,0,0]};
     const H = {
-      new_years:    { name:"New Year's",      hdr:"HAPPY 2027!", c1:"#FFDD33", c2:"#44EEFF", c3:"#FF66CC", msg:"HAPPY NEW YEAR! CHEERS TO 2027!", intro:["3.. 2.. 1..","CHEERS!"], res:[["FORTUNE!","YEAR OF EPIC TRAVEL & BIG ADVENTURES!"],["CHEERS!","BEST YEAR EVER LOADING... 100%!"]] },
-      mlk:          { name:"MLK Jr. Day",     hdr:"MLK DAY",     c1:"#FFCC44", c2:"#FFFFFF", c3:"#66BBFF", msg:"HONORING DR. MARTIN LUTHER KING JR.", intro:["MLK QUOTE","LOADING..."], res:[["DREAM!","THE TIME IS ALWAYS RIGHT TO DO WHAT IS RIGHT."],["PEACE!","FAITH IS TAKING THE FIRST STEP IN THE DARK."]] },
-      groundhog:    { name:"Groundhog Day",   hdr:"GROUNDHOG",   c1:"#CC9955", c2:"#66DD55", c3:"#FFEE55", msg:"HAPPY GROUNDHOG DAY! SHADOW OR SPRING?", intro:["PEEKING...","SHADOW?"], res:[["SHADOW!","SHADOW! 6 MORE WEEKS OF WINTER!"],["NO SHADOW!","NO SHADOW! EARLY SPRING IS HERE!"]] },
-      valentines:   { name:"Valentine's",     hdr:"LOVE DAY!",   c1:"#FF4488", c2:"#FF99CC", c3:"#FF3355", msg:"HAPPY VALENTINE'S DAY! LOVE YOU ALL!", intro:["LOVE METER","CHARGING!"], res:[["100% LOVE!","100% PURE LOVE! EXTRA CHOCOLATE FOR YOU!"],["BE MINE!","YOU STOLE A PIZZA MY HEART! XOXO!"]] },
-      mardi_gras:   { name:"Mardi Gras",      hdr:"MARDI GRAS",  c1:"#BB55FF", c2:"#FFCC00", c3:"#22DD55", msg:"LAISSEZ LES BONS TEMPS ROULER! KING CAKE!", intro:["KING CAKE","SLICING..."], res:[["BABY FOUND!","YOU FOUND THE KING CAKE BABY! YOU BUY NEXT YEAR!"],["KING CAKE!","NO BABY THIS SLICE - JUST DELICIOUS KING CAKE!"]] },
-      st_patricks:  { name:"St. Patrick's",   hdr:"ST. PAT'S!",  c1:"#33EE55", c2:"#FFDD22", c3:"#55FF88", msg:"HAPPY ST. PATRICK'S DAY! FEELING LUCKY!", intro:["LUCK CHECK","SPINNING!"], res:[["JACKPOT!","POT OF GOLD FOUND! 100% IRISH LUCK TODAY!"],["4-LEAF!","RARE FOUR-LEAF CLOVER! EXTRA LUCK UNLOCKED!"]] },
-      easter:       { name:"Easter",          hdr:"EASTER!",     c1:"#FF88DD", c2:"#66EEFF", c3:"#FFEE66", msg:"HAPPY EASTER! TIME FOR THE EGG HUNT!", intro:["EGG HUNT!","SEARCHING"], res:[["GOLD EGG!","GOLDEN EGG FOUND! JACKPOT PRIZE INSIDE!"],["CHOCOLATE!","GIANT CHOCOLATE BUNNY FOUND IN THE BASKET!"]] },
-      mothers_day:  { name:"Mother's Day",    hdr:"MOM'S DAY!",  c1:"#EE55FF", c2:"#FF77BB", c3:"#FFDD66", msg:"HAPPY MOTHER'S DAY BEKAH! YOU'RE THE BEST!", intro:["MOM PERK","UNLOCKING"], res:[["MOM PERK!","BREAKFAST IN BED APPROVED! RELAX BEKAH!"],["VIP MOM!","ZERO CHORES ALL DAY - OFFICIAL MOM PASS!"]] },
-      memorial_day: { name:"Memorial Day",    hdr:"MEMORIAL",    c1:"#FF4444", c2:"#FFFFFF", c3:"#4488FF", msg:"REMEMBERING & HONORING OUR HEROES.", intro:["REMEMBER","& HONOR"], res:[["HONOR","REMEMBERING THOSE WHO GAVE EVERYTHING."],["GRATEFUL","LAND OF THE FREE, BECAUSE OF THE BRAVE."]] },
-      juneteenth:   { name:"Juneteenth",      hdr:"JUNETEENTH",  c1:"#FFCC22", c2:"#FF3333", c3:"#33DD55", msg:"HAPPY JUNETEENTH! CELEBRATING FREEDOM DAY!", intro:["FREEDOM","DAY 1865"], res:[["FREEDOM!","JUNE 19, 1865 - CELEBRATING FREEDOM DAY!"],["UNITY!","HONORING LIBERTY, RESILIENCE & COMMUNITY!"]] },
-      fathers_day:  { name:"Father's Day",    hdr:"DAD'S DAY!",  c1:"#44AAFF", c2:"#FFCC22", c3:"#55EEFF", msg:"HAPPY FATHER'S DAY GORDON! #1 DAD!", intro:["DAD JOKE","LOADING..."], res:[["DAD JOKE!","WHY DON'T EGGS TELL JOKES? THEY'D CRACK UP!"],["DAD JOKE!","WHAT DO YOU CALL FAKE SPAGHETTI? AN IMPASTA!"],["DAD JOKE!","BOOK ON ANTI-GRAVITY: CAN'T PUT IT DOWN!"]] },
-      july4:        { name:"July 4th",        hdr:"JULY 4TH!",   c1:"#FF3344", c2:"#FFFFFF", c3:"#4499FF", msg:"HAPPY 4TH OF JULY! LET FREEDOM RING!", intro:["GRAND","FINALE!"], res:[["USA! USA!","GRAND FINALE FIREWORKS! HAPPY 4TH OF JULY!"]] },
-      veterans_day: { name:"Veterans Day",    hdr:"VETERANS",    c1:"#4499FF", c2:"#FFFFFF", c3:"#FF4444", msg:"THANK YOU TO ALL WHO SERVED!", intro:["SALUTE!","THANK YOU"], res:[["THANK YOU","THANK YOU TO ALL VETERANS FOR YOUR SERVICE!"],["SALUTE!","HONORING OUR HEROES TODAY & EVERY DAY!"]] },
-      thanksgiving: { name:"Thanksgiving",    hdr:"THANKFUL!",   c1:"#FF8822", c2:"#FFCC33", c3:"#FF5522", msg:"HAPPY THANKSGIVING! GOBBLE TIL YOU WOBBLE!", intro:["GOBBLE!","THANKFUL"], res:[["GOBBLE!","TURKEY APPROVED! EXTRA PUMPKIN PIE FOR YOU!"],["THANKFUL!","SO GRATEFUL FOR THIS AWESOME FAMILY!"]] }
+      new_years:    { name:"New Year's",      hdr:"HAPPY 2027!", c1:"#FFDD33", c2:"#44EEFF", c3:"#FF66CC", msgs:["HAPPY NEW YEAR! CHEERS TO 2027!","NEW YEAR, FRESH PIXELS! LET'S GO!","3.. 2.. 1.. HAPPY NEW YEAR!"], intro:["3.. 2.. 1..","CHEERS!"], res:[["FORTUNE!","YEAR OF EPIC TRAVEL & BIG ADVENTURES!"],["CHEERS!","BEST YEAR EVER LOADING... 100%!"]] },
+      mlk:          { name:"MLK Jr. Day",     hdr:"MLK DAY",     c1:"#FFCC44", c2:"#FFFFFF", c3:"#66BBFF", msgs:["HONORING DR. MARTIN LUTHER KING JR.","I HAVE A DREAM! PEACE, LOVE & JUSTICE.","DARKNESS CANNOT DRIVE OUT DARKNESS; ONLY LIGHT CAN."], intro:["MLK QUOTE","LOADING..."], res:[["DREAM!","THE TIME IS ALWAYS RIGHT TO DO WHAT IS RIGHT."],["PEACE!","FAITH IS TAKING THE FIRST STEP IN THE DARK."]] },
+      groundhog:    { name:"Groundhog Day",   hdr:"GROUNDHOG",   c1:"#CC9955", c2:"#66DD55", c3:"#FFEE55", msgs:["HAPPY GROUNDHOG DAY! SHADOW OR SPRING?","PEEKING OUT OF THE BURROW! EARLY SPRING PLEASE!","PUNXSUTAWNEY PHIL IS ON THE CLOCK!"], intro:["PEEKING...","SHADOW?"], res:[["SHADOW!","SHADOW! 6 MORE WEEKS OF WINTER!"],["NO SHADOW!","NO SHADOW! EARLY SPRING IS HERE!"]] },
+      valentines:   { name:"Valentine's",     hdr:"LOVE DAY!",   c1:"#FF4488", c2:"#FF99CC", c3:"#FF3355", msgs:["HAPPY VALENTINE'S DAY! LOVE YOU ALL!","SENDING PIXEL HEARTS & CHOCOLATE!","ALL YOU NEED IS LOVE... AND GOOD SNACKS!"], intro:["LOVE METER","CHARGING!"], res:[["100% LOVE!","100% PURE LOVE! EXTRA CHOCOLATE FOR YOU!"],["BE MINE!","YOU STOLE A PIZZA MY HEART! XOXO!"]] },
+      mardi_gras:   { name:"Mardi Gras",      hdr:"MARDI GRAS",  c1:"#BB55FF", c2:"#FFCC00", c3:"#22DD55", msgs:["LAISSEZ LES BONS TEMPS ROULER!","HAPPY MARDI GRAS! PASS THE KING CAKE!","PURPLE, GREEN & GOLD! THROW ME SOME BEADS!"], intro:["KING CAKE","SLICING..."], res:[["BABY FOUND!","YOU FOUND THE KING CAKE BABY! YOU BUY NEXT YEAR!"],["KING CAKE!","NO BABY THIS SLICE - JUST DELICIOUS KING CAKE!"]] },
+      st_patricks:  { name:"St. Patrick's",   hdr:"ST. PAT'S!",  c1:"#33EE55", c2:"#FFDD22", c3:"#55FF88", msgs:["HAPPY ST. PATRICK'S DAY! FEELING LUCKY!","WEAR GREEN OR GET PINCHED!","FOLLOW THE RAINBOW TO THE POT OF GOLD!"], intro:["LUCK CHECK","SPINNING!"], res:[["JACKPOT!","POT OF GOLD FOUND! 100% IRISH LUCK TODAY!"],["4-LEAF!","RARE FOUR-LEAF CLOVER! EXTRA LUCK UNLOCKED!"]] },
+      easter:       { name:"Easter",          hdr:"EASTER!",     c1:"#FF88DD", c2:"#66EEFF", c3:"#FFEE66", msgs:["HAPPY EASTER! TIME FOR THE EGG HUNT!","HOPPY EASTER! DON'T EAT ALL THE JELLY BEANS!","SPRING VIBES & BUNNY HOPS!"], intro:["EGG HUNT!","SEARCHING"], res:[["GOLD EGG!","GOLDEN EGG FOUND! JACKPOT PRIZE INSIDE!"],["CHOCOLATE!","GIANT CHOCOLATE BUNNY FOUND IN THE BASKET!"]] },
+      mothers_day:  { name:"Mother's Day",    hdr:"MOM'S DAY!",  c1:"#EE55FF", c2:"#FF77BB", c3:"#FFDD66", msgs:["HAPPY MOTHER'S DAY BEKAH! YOU'RE THE BEST!","THANK YOU FOR EVERYTHING MOM! WE LOVE YOU!","FLOWERS, RELAXING & ZERO CHORES TODAY!"], intro:["MOM PERK","UNLOCKING"], res:[["MOM PERK!","BREAKFAST IN BED APPROVED! RELAX BEKAH!"],["VIP MOM!","ZERO CHORES ALL DAY - OFFICIAL MOM PASS!"]] },
+      memorial_day: { name:"Memorial Day",    hdr:"MEMORIAL",    c1:"#FF4444", c2:"#FFFFFF", c3:"#4488FF", msgs:["REMEMBERING & HONORING OUR HEROES.","MEMORIAL DAY - LAND OF THE FREE, BECAUSE OF THE BRAVE."], intro:["REMEMBER","& HONOR"], res:[["HONOR","REMEMBERING THOSE WHO GAVE EVERYTHING."],["GRATEFUL","LAND OF THE FREE, BECAUSE OF THE BRAVE."]] },
+      juneteenth:   { name:"Juneteenth",      hdr:"JUNETEENTH",  c1:"#FFCC22", c2:"#FF3333", c3:"#33DD55", msgs:["HAPPY JUNETEENTH! CELEBRATING FREEDOM DAY!","HONORING HISTORY, LIBERTY & COMMUNITY!"], intro:["FREEDOM","DAY 1865"], res:[["FREEDOM!","JUNE 19, 1865 - CELEBRATING FREEDOM DAY!"],["UNITY!","HONORING LIBERTY, RESILIENCE & COMMUNITY!"]] },
+      fathers_day:  { name:"Father's Day",    hdr:"DAD'S DAY!",  c1:"#44AAFF", c2:"#FFCC22", c3:"#55EEFF", msgs:["HAPPY FATHER'S DAY GORDON! #1 DAD!","DAD JOKE LOADING... PLEASE WAIT... HI WAIT, I'M DAD!","BEST DAD EVER! TIME FOR DISC GOLF & POOL!"], intro:["DAD JOKE","LOADING..."], res:[["DAD JOKE!","WHY DON'T EGGS TELL JOKES? THEY'D CRACK UP!"],["DAD JOKE!","WHAT DO YOU CALL FAKE SPAGHETTI? AN IMPASTA!"],["DAD JOKE!","BOOK ON ANTI-GRAVITY: CAN'T PUT IT DOWN!"]] },
+      july4:        { name:"July 4th",        hdr:"JULY 4TH!",   c1:"#FF3344", c2:"#FFFFFF", c3:"#4499FF", msgs:["HAPPY 4TH OF JULY! LET FREEDOM RING!","FIREWORKS, POOL & SUMMER FUN! USA!","RED, WHITE & BLUE ALL DAY LONG!"], intro:["GRAND","FINALE!"], res:[["USA! USA!","GRAND FINALE FIREWORKS! HAPPY 4TH OF JULY!"]] },
+      veterans_day: { name:"Veterans Day",    hdr:"VETERANS",    c1:"#4499FF", c2:"#FFFFFF", c3:"#FF4444", msgs:["THANK YOU TO ALL WHO SERVED!","HONORING OUR VETERANS TODAY & ALWAYS."], intro:["SALUTE!","THANK YOU"], res:[["THANK YOU","THANK YOU TO ALL VETERANS FOR YOUR SERVICE!"],["SALUTE!","HONORING OUR HEROES TODAY & EVERY DAY!"]] },
+      thanksgiving: { name:"Thanksgiving",    hdr:"THANKFUL!",   c1:"#FF8822", c2:"#FFCC33", c3:"#FF5522", msgs:["HAPPY THANKSGIVING! GOBBLE TIL YOU WOBBLE!","GRATEFUL FOR FAMILY, FRIENDS & PUMPKIN PIE!","PASS THE GRAVY & EXTRA STUFFING!"], intro:["GOBBLE!","THANKFUL"], res:[["GOBBLE!","TURKEY APPROVED! EXTRA PUMPKIN PIE FOR YOU!"],["THANKFUL!","SO GRATEFUL FOR THIS AWESOME FAMILY!"]] }
     };
 
-    let cur = 'groundhog', start = performance.now(), burstStart = 0, roll = 0;
+    let cur = 'groundhog', msgIdx = 0, start = performance.now(), burstStart = 0, roll = 0;
     const hbtns = document.getElementById('hbtns');
     Object.keys(H).forEach(k => {
       const b = document.createElement('button');
       b.textContent = H[k].name;
       if (k === cur) b.classList.add('active');
       b.onclick = () => {
-        cur = k; burstStart = 0; start = performance.now();
+        cur = k; msgIdx = 0; burstStart = 0; start = performance.now();
         hbtns.querySelectorAll('button').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
-        document.getElementById('label').textContent = H[k].name;
+        document.getElementById('label').textContent = H[k].name + ' (Msg 1/' + H[k].msgs.length + ')';
       };
       hbtns.appendChild(b);
     });
-    document.getElementById('label').textContent = H[cur].name;
+    document.getElementById('label').textContent = H[cur].name + ' (Msg 1/' + H[cur].msgs.length + ')';
     document.getElementById('btn-select').onclick = () => { burstStart = performance.now(); roll++; };
-    function stepHoliday(dir) {
+    function stepMessage(dir) {
       if (burstStart) { burstStart = 0; start = performance.now(); return; }
-      const keys = Object.keys(H);
-      cur = keys[(keys.indexOf(cur) + dir + keys.length) % keys.length];
+      const n = H[cur].msgs.length;
+      msgIdx = (msgIdx + dir + n) % n;
       start = performance.now();
-      hbtns.querySelectorAll('button').forEach((x, idx) => x.classList.toggle('active', keys[idx] === cur));
-      document.getElementById('label').textContent = H[cur].name;
+      document.getElementById('label').textContent = H[cur].name + ' (Msg ' + (msgIdx + 1) + '/' + n + ')';
     }
-    document.getElementById('btn-left').onclick = () => stepHoliday(-1);
-    document.getElementById('btn-right').onclick = () => stepHoliday(1);
+    document.getElementById('btn-left').onclick = () => stepMessage(-1);
+    document.getElementById('btn-right').onclick = () => stepMessage(1);
 
     function grid(){ return Array.from({length:16},()=>Array(52).fill(null)); }
     function px(g,x,y,c){ if(x>=0&&x<52&&y>=0&&y<16) g[y][x]=c; }
@@ -136,9 +135,10 @@
           rect(g,12,1,1,14,'#262040');
         }
       } else {
+        const curMsg = info.msgs[msgIdx % info.msgs.length];
         txt(g,Math.max(13,13+Math.floor((39-tw(info.hdr))/2)),6,info.hdr,info.c1);
-        const sx = 52 - (Math.floor(t/52) % (tw(info.msg)+52));
-        txt(g,sx,14,info.msg,info.c2);
+        const sx = 52 - (Math.floor(t/52) % (tw(curMsg)+52));
+        txt(g,sx,14,curMsg,info.c2);
         rect(g,0,0,13,16,null); drawIcon(g,cur,1,3,t); rect(g,12,1,1,14,'#262040');
       }
       ctx.fillStyle='#080a10'; ctx.fillRect(0,0,cv.width,cv.height);
