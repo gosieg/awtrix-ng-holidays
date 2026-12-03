@@ -259,6 +259,19 @@ class Holiday
       self.burst_roll = ((now_ms() / 7) + self.show_count) % 12
       self.gh_shadow = (self.burst_roll % 2 == 0)
       return true
+    elif btn == "left" || btn == "right"
+      if self.burst_mode
+        self.burst_mode = false
+        self.start_ms = now_ms()
+      else
+        var msgs = self.messages_for(self.effective_key())
+        var n = size(msgs)
+        var step = (btn == "right") ? 1 : -1
+        self.show_count = (self.show_count + step + n) % n
+        self.pick_message()
+        self.start_ms = now_ms() - 4400
+      end
+      return true
     end
     return false
   end

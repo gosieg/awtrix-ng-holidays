@@ -32,8 +32,10 @@
     </div>
     <div class="controls" id="hbtns"></div>
     <div class="actions">
-      <button id="btn-select" class="accent">Press Select Button (Interactive)</button>
-      <span id="hint" style="font-size:13px;color:#94a3b8;">Click Select to trigger this holiday's interactive feature</span>
+      <button id="btn-left">&lt; Left (Prev)</button>
+      <button id="btn-select" class="accent">● Select (Interactive)</button>
+      <button id="btn-right">Right (Next) &gt;</button>
+      <span id="hint" style="font-size:13px;color:#94a3b8;">Left/Right cycle messages or exit burst · Knob stays global</span>
     </div>
     <div class="bezel"><canvas id="cv" width="624" height="192"></canvas></div>
     <div class="footer">
@@ -77,6 +79,16 @@
     });
     document.getElementById('label').textContent = H[cur].name;
     document.getElementById('btn-select').onclick = () => { burstStart = performance.now(); roll++; };
+    function stepHoliday(dir) {
+      if (burstStart) { burstStart = 0; start = performance.now(); return; }
+      const keys = Object.keys(H);
+      cur = keys[(keys.indexOf(cur) + dir + keys.length) % keys.length];
+      start = performance.now();
+      hbtns.querySelectorAll('button').forEach((x, idx) => x.classList.toggle('active', keys[idx] === cur));
+      document.getElementById('label').textContent = H[cur].name;
+    }
+    document.getElementById('btn-left').onclick = () => stepHoliday(-1);
+    document.getElementById('btn-right').onclick = () => stepHoliday(1);
 
     function grid(){ return Array.from({length:16},()=>Array(52).fill(null)); }
     function px(g,x,y,c){ if(x>=0&&x<52&&y>=0&&y<16) g[y][x]=c; }
