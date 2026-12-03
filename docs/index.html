@@ -116,7 +116,7 @@
       if(burstStart){
         const dt = now - burstStart;
         const r = info.res[roll % info.res.length];
-        const totalMs = 1200 + (tw(r[1]) + 46) * 48;
+        const totalMs = 1200 + (tw(r[1]) + 60) * 48;
         if(dt >= totalMs){ burstStart = 0; }
         else if(dt < 1200){
           if(cur==='july4'||cur==='new_years'){ fw(g,11,7,dt,info.c1,info.c2); fw(g,26,6,dt+180,info.c2,info.c3); fw(g,41,8,dt+360,info.c3,info.c1); }

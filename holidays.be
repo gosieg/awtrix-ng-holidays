@@ -244,6 +244,9 @@ class Holiday
   end
 
   def duration()
+    if self.burst_mode
+      return 60000
+    end
     var scroll_px = self.text_w + width()
     var scroll_ms = scroll_px * 52
     var total = 4400 + scroll_ms + 800
@@ -558,7 +561,7 @@ class Holiday
         rect_fill(1, 1, 4, 2, 0x778899)
       end
       rect_fill(12, 1, 1, 14, 0x262040)
-      if st >= (mw + 46) * 48
+      if st >= (mw + width() + 8) * 48
         self.burst_mode = false
         self.start_ms = now_ms()
       end
@@ -728,7 +731,7 @@ class Holiday
       rect_fill(0, 0, 13, 16, 0x000000)
       self.draw_icon_large(k, 1, 3, dt)
       rect_fill(12, 1, 1, 14, 0x262040)
-      if st >= (mw + 46) * 48
+      if st >= (mw + width() + 8) * 48
         self.burst_mode = false
         self.start_ms = now_ms()
       end
